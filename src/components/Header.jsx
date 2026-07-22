@@ -16,9 +16,7 @@ export default function Header({ cart }) {
         </nav>
         <Link to="/cart" className="site-header__cart" aria-label="カート">
           <span className="site-header__cart-icon" aria-hidden="true">🛒</span>
-          {cartCount > 0 && (
-            <span className="site-header__cart-badge">{cartCount}</span>
-          )}
+          <span className="site-header__cart-badge">{cartCount}</span>
         </Link>
       </div>
       <p className="site-header__lead">header部分は、自由にデザインしてください。</p>

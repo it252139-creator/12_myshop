@@ -1,15 +1,17 @@
 // src/pages/Favorites.jsx
 import { useEffect, useState } from "react";
 import ItemCard from "../components/ItemCard.jsx";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../firebase.js";
 
 export default function Favorites({ favorites, cart }) {
   const [items, setItems] = useState([]);
 
-  useEffect(() => {
-    fetch("/items.json")
-      .then((res) => res.json())
-      .then((data) => setItems(data.items));
-  }, []);
+ useEffect(() => {
+  getDocs(collection(db, "items")).then((snapshot) => {
+    setItems(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+  });
+}, []);
 
   // 全アイテムから、お気に入りIDに含まれるものだけを残す
   const favItems = items.filter((item) => favorites.ids.includes(item.id));
