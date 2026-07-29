@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Header({ cart }) {
   const cartCount = cart.total;
@@ -10,16 +10,15 @@ export default function Header({ cart }) {
           Myshop
         </Link>
         <nav className="site-header__nav">
-          <Link to="/">home</Link>
-          <Link to="/about">about</Link>
-          <Link to="/favorites">favorites</Link>
+          <NavLink to="/" end className={({ isActive }) => isActive ? "is-active" : undefined}>home</NavLink>
+          <NavLink to="/about" className={({ isActive }) => isActive ? "is-active" : undefined}>about</NavLink>
+          <NavLink to="/favorites" className={({ isActive }) => isActive ? "is-active" : undefined}>favorites</NavLink>
         </nav>
         <Link to="/cart" className="site-header__cart" aria-label="カート">
           <span className="site-header__cart-icon" aria-hidden="true">🛒</span>
           <span className="site-header__cart-badge">{cartCount}</span>
         </Link>
       </div>
-      <p className="site-header__lead">header部分は、自由にデザインしてください。</p>
     </header>
   );
 }

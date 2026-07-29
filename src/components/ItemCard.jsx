@@ -2,6 +2,8 @@
 import { Link } from "react-router-dom";
 
 export default function ItemCard({ item, favorites, cart }) {
+  const isSoldOut = item.status === "soldout";
+
   const handleFavorite = (e) => {
     e.stopPropagation();
     if (favorites.has(item.id)) {
@@ -17,11 +19,11 @@ export default function ItemCard({ item, favorites, cart }) {
   };
 
   return (
-    <div className="item-card">
+    <div className={isSoldOut ? "item-card item-card--soldout" : "item-card"}>
       <Link to={`/items/${item.id}`} className="item-card__link">
         <div className="item-card__image">
           <img src={item.image} alt={item.name} />
-          {item.status === "soldout" && (
+          {isSoldOut && (
             <span className="item-card__badge">soldout</span>
           )}
         </div>
@@ -47,7 +49,7 @@ export default function ItemCard({ item, favorites, cart }) {
             type="button"
             className="item-card__cart"
             onClick={handleAddToCart}
-            disabled={item.status === "soldout"}
+            disabled={isSoldOut}
           >
             カートに入れる
           </button>

@@ -52,7 +52,7 @@ export default function Cart({ cart }) {
               <button type="button" onClick={() => cart.update(row.id, row.quantity + 1)}>＋</button>
             </div>
             <p className="cart-row__subtotal">¥{(row.price * row.quantity).toLocaleString()}</p>
-            <button type="button" onClick={() => cart.remove(row.id)}>削除</button>
+            <button type="button" className="cart-row__remove" onClick={() => cart.remove(row.id)}>削除</button>
           </li>
         ))}
       </ul>
