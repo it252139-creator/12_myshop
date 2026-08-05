@@ -37,7 +37,7 @@ export default function Cart({ cart }) {
 
   return (
     <section className="cart">
-      <h2>カート</h2>
+      <h2>cart</h2>
       <ul className="cart-list">
         {rows.map((row) => (
           <li key={row.id} className="cart-row">
