@@ -7,7 +7,7 @@ export default function Header({ cart }) {
     <header className="site-header">
       <div className="site-header__inner">
         <Link to="/" className="site-header__logo">
-          Myshop
+              MUSIC ROOM
         </Link>
         <nav className="site-header__nav">
           <NavLink to="/" end className={({ isActive }) => isActive ? "is-active" : undefined}>home</NavLink>

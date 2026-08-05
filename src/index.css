@@ -437,6 +437,69 @@ img {
   justify-content: center;
 }
 
+.item-detail__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.item-detail__quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.item-detail__quantity button {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  background: #faf7f2;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.item-detail__quantity button:hover {
+  background: var(--color-border);
+}
+
+.item-detail__quantity span {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.item-detail__cart {
+  align-self: flex-start;
+  padding: 12px 18px;
+  border: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.item-detail__cart:hover {
+  transform: translateY(-1px);
+  background: var(--color-border);
+}
+
+.item-detail__cart[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  background: #c8bfb6;
+}
+
 .item-detail__category {
   margin: 0 0 8px;
   font-size: 12px;
@@ -574,7 +637,6 @@ img {
   gap: 8px;
   padding: 6px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
   background: #fafafa;
 }
 
@@ -584,7 +646,6 @@ img {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
   background: #fff;
   box-shadow: var(--shadow-1);
   font-size: 16px;
@@ -594,7 +655,7 @@ img {
 
 .cart-row__quantity button:hover {
   color: #fff;
-  background: var(--color-accent);
+  background: var(--color-border);
 }
 
 .cart-row__quantity span {
@@ -614,7 +675,6 @@ img {
 .cart-row__remove {
   padding: 8px 12px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
   color: var(--color-muted);
   font-size: 13px;
   font-weight: 700;
@@ -622,17 +682,16 @@ img {
 }
 
 .cart-row__remove:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-border);
   color: #fff;
-  background: var(--color-accent);
+  background: var(--color-border);
 }
 
 .cart-total {
   margin: 24px 0 0 auto;
   padding: 18px 20px;
   width: min(100%, 320px);
-  border-top: 3px solid var(--color-accent);
-  border-radius: 8px;
+  border-top: 3px solid var(--color-border);
   background: #fff;
   box-shadow: var(--shadow-1);
   text-align: right;

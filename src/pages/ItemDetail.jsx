@@ -3,11 +3,19 @@ import { Link, useParams } from 'react-router-dom';
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase.js";
 
-export default function ItemDetail() {
+export default function ItemDetail({ cart }) {
   // URLパラメータを取得
   const { id } = useParams();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(1);
+
+  const handleAddToCart = () => {
+    if (!item || item.status === "soldout") return;
+    for (let i = 0; i < quantity; i += 1) {
+      cart.add(item.id);
+    }
+  };
 
   useEffect(() => {
   getDocs(collection(db, "items")).then((snapshot) => {
@@ -48,6 +56,22 @@ export default function ItemDetail() {
         <h2 className="item-detail__name">{item.name}</h2>
         <p className="item-detail__price">¥{item.price.toLocaleString()}</p>
         <p className="item-detail__description">{item.description}</p>
+        <div className="item-detail__actions">
+
+          <button
+            type="button"
+            className="item-detail__cart"
+            onClick={handleAddToCart}
+            disabled={item.status === "soldout"}
+          >
+            {item.status === "soldout" ? "売り切れ" : "カートに追加"}
+          </button>
+          <div className="item-detail__quantity">
+            <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
+            <span>{quantity}</span>
+            <button type="button" onClick={() => setQuantity((q) => q + 1)}>＋</button>
+          </div>
+        </div>
         <dl className="item-detail__specs">
           <div className="item-detail__spec">
             <dt>品番</dt>
